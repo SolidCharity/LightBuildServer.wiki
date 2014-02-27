@@ -1,0 +1,16 @@
+== Goal ==
+In the end, we want to build LightBuildServer packages for all supported Linux distributions, so that the server can easily be installed: the server builds itself, so to speak :)
+
+== current situation ==
+We only support Ubuntu 12.04 at the moment. More Linux distributions will follow.
+
+Configure Precise backports: add to your /etc/apt/sources.list:
+ deb http://de.archive.ubuntu.com/ubuntu precise-backports main universe multiverse
+Then install:
+ apt-get install lxc python3-lxc python3-setuptools
+ easy_install3 bottle
+Install the code:
+ wget -O lightbuildserver.tar.gz https://github.com/SolidCharity/LightBuildServer/archive/master.tar.gz
+ tar xzf lightbuildserver.tar.gz
+ cd LightBuildServer-master/web
+ ./lbs.py
