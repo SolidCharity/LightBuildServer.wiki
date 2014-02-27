@@ -4,10 +4,10 @@
 === web.py ===
 Ubuntu: apt-get install python-webpy
 * only supports Python2 at the moment.
-* http://cloud101.eu/blog/2012/04/24/python-for-the-web-with-webpy/#more-
-* http://webpy.org/cookbook/fastcgi-lighttpd
+* [http://cloud101.eu/blog/2012/04/24/python-for-the-web-with-webpy/#more-]
+* [http://webpy.org/cookbook/fastcgi-lighttpd]
 === bottle ===
-* Tutorial: http://bottlepy.org/docs/dev/tutorial.html
+* Tutorial: [http://bottlepy.org/docs/dev/tutorial.html]
 * works with Python3
 * install on Ubuntu:
  apt-get install python3-setuptools
