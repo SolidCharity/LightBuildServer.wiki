@@ -1,0 +1,17 @@
+== Requirements ==
+* Since there is a language binding for LXC for Python3, it would be easiest that the web server runs with Python3
+== Options ==
+=== web.py ===
+Ubuntu: apt-get install python-webpy
+* only supports Python2 at the moment.
+* http://cloud101.eu/blog/2012/04/24/python-for-the-web-with-webpy/#more-
+* http://webpy.org/cookbook/fastcgi-lighttpd
+=== bottle ===
+* Tutorial: http://bottlepy.org/docs/dev/tutorial.html
+* works with Python3
+* install on Ubuntu:
+ apt-get install python3-setuptools
+ easy_install3 bottle
+* needs flup to work with lighttpd/fastcgi
+* flup did not work with python3 for me
+* but you can run the bottle server for the moment directly, just start ./lbs.py
