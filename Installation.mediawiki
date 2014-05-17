@@ -7,7 +7,7 @@ We only support Ubuntu 12.04 at the moment. More Linux distributions will follow
 Configure Precise backports: add to your /etc/apt/sources.list:
  deb http://de.archive.ubuntu.com/ubuntu precise-backports main universe multiverse
 Then install:
- apt-get install lxc python3-lxc python3-setuptools
+ apt-get install lxc python3-lxc python3-setuptools sendmail
  easy_install3 bottle
  easy_install3 pyyaml
 Install the code:
