@@ -1,8 +1,0 @@
-Welcome to the LightBuildServer wiki!
-
-You find pages about:
-* [[Installation]]
-
-Discussion of topics:
-* [[Web Server]]
-* [[LXC notes]]
