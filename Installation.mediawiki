@@ -2,12 +2,13 @@
 In the end, we want to build LightBuildServer packages for all supported Linux distributions, so that the server can easily be installed: the server builds itself, so to speak :)
 
 == current situation ==
-We only support Ubuntu 12.04 at the moment. More Linux distributions will follow.
+We only support Ubuntu 12.04 at the moment. More Linux distributions might follow if there is enough interest.
 
 Configure Precise backports: add to your /etc/apt/sources.list:
  deb http://de.archive.ubuntu.com/ubuntu precise-backports main universe multiverse
 Also add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/stable
  deb http://ppa.launchpad.net/ubuntu-lxc/stable/ubuntu precise main
+
 Then install:
  apt-get install lxc python3-lxc python3-setuptools sendmail
  easy_install3 bottle
