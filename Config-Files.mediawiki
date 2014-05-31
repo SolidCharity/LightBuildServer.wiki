@@ -13,7 +13,7 @@ Each user has this attributes:
 * GitURL: this should point to the git home of the user, eg. at Github
 * EmailToAddress: when a job of the user finishes, a notification email will be sent to this address
 
-For the user, you can configure projects. They will automatically be resolved using the GitURL, the username, the project name and the package name: <GitURL>/<username>/lbs-<projectname>/tree/<packagename>
+For the user, you can configure projects. They will automatically be resolved using the GitURL, the username, the project name and the package name: &lt;GitURL>/&lt;username>/lbs-&lt;projectname>/tree/&lt;packagename>
 * Distros: this list determines for which distributions the package should be built
 
 == project config file ==
