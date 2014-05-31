@@ -1,0 +1,21 @@
+== lbs config file ==
+This file lives in the root directory of your LightBuildServer installation. There is a config-sample.yml that you need to copy and rename to config.yml. See also [https://github.com/SolidCharity/LightBuildServer/blob/master/config-sample.yml config-sample.yml]
+
+You can configure the following options:
+* EmailFromAddress: notification emails about finished jobs are sent from this address.
+* DeleteLogAfterDays: The build logs are deleted after this number of days (only when a new build has run)
+* LBSUrl: the url of your LightBuildServer
+
+You can create several users, which have the username in the top node, below Users.
+
+Each user has this attributes:
+* Password: this gives permission to run builds
+* GitURL: this should point to the git home of the user, eg. at Github
+* EmailToAddress: when a job of the user finishes, a notification email will be sent to this address
+
+For the user, you can configure projects. They will automatically be resolved using the GitURL, the username, the project name and the package name: <GitURL>/<username>/lbs-<projectname>/tree/<packagename>
+* Distros: this list determines for which distributions the package should be built
+
+== project config file ==
+
+== package config file ==
