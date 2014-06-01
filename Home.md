@@ -22,7 +22,7 @@ Implementation
 
 The web interface and the server itself are being implemented in Python3. The main reason for this is that LXC has some Python3 bindings...
 
-The server will use a MySQL database for the storage of users and projects, and build queues.
+The server is configured via config files, where users and projects get defined, and also will store build queues and states in files. This makes it very easy to install and to maintain and to backup.
 
 The generated packages are delivered from the server directly, via apt or yum repositories.
 
