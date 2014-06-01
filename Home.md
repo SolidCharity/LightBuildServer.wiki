@@ -28,6 +28,8 @@ The generated packages are delivered from the server directly, via apt or yum re
 
 We are using LXC to build the packages. We are mounting network shares to reduce the amount of downloading required packages.
 
+We are focusing on Ubuntu as the hosting operating system. We currently support the building of packages for Ubuntu, Debian, CentOS and Fedora, and hopefully soon for OpenSUSE as well.
+
 More documentation
 ------------------
 * [[Installation]]
