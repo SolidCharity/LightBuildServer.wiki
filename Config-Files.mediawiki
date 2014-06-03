@@ -15,7 +15,7 @@ You can create several users, which have the username in the top node, below Use
 
 Each user has this attributes:
 * Password: this gives permission to run builds
-* GitURL: this should point to the git home of the user, eg. at Github
+* GitURL: this should point to the git home of the user, eg. at Github. But it also can point to a local path, where your git repository is located.
 * EmailToAddress: when a job of the user finishes, a notification email will be sent to this address
 
 For the user, you can configure projects. They will automatically be resolved using the GitURL, the username, the project name and the package name: &lt;GitURL>/&lt;username>/lbs-&lt;projectname>/tree/&lt;packagename>
