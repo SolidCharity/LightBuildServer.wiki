@@ -17,3 +17,5 @@ Install the code:
  tar xzf lightbuildserver.tar.gz
  cd LightBuildServer-master/web
  sudo ./lbs.py
+
+See [[config files]] for details how you can configure your LightBuildServer!
