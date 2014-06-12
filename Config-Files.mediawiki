@@ -21,6 +21,7 @@ Each user has this attributes:
 For the user, you can configure projects. They will automatically be resolved using the GitURL, the username, the project name and the package name: &lt;GitURL>/&lt;username>/lbs-&lt;projectname>/tree/&lt;packagename>
 * Distros: this list determines for which distributions the package should be built
 
+You also create containers that are used as build machines. You have to specify a name for the container, and an IP address. See the example for a reasonable notation for the name and the IP address range.
 == project config file ==
 see for example: [https://github.com/tpokorra/lbs-mono/blob/master/config.yml lbs-mono config.yml]
 
