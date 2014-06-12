@@ -11,6 +11,7 @@ You can configure the following options:
 * DeleteLogAfterDays: The build logs are deleted after this number of days (only when a new build has run)
 * LBSUrl: the url of your LightBuildServer
 
+=== define users ===
 You can create several users, which have the username in the top node, below Users.
 
 Each user has this attributes:
@@ -21,7 +22,8 @@ Each user has this attributes:
 For the user, you can configure projects. They will automatically be resolved using the GitURL, the username, the project name and the package name: &lt;GitURL>/&lt;username>/lbs-&lt;projectname>/tree/&lt;packagename>
 * Distros: this list determines for which distributions the package should be built
 
-You also create containers that are used as build machines. You have to specify a name for the container, and an IP address. See the example for a reasonable notation for the name and the IP address range.
+=== define build machines ===
+You also define containers that are used as build machines. You have to specify a name for the container, and an IP address. See the example for a reasonable notation for the name and the IP address range.
 == project config file ==
 see for example: [https://github.com/tpokorra/lbs-mono/blob/master/config.yml lbs-mono config.yml]
 
