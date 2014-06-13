@@ -11,7 +11,7 @@ You can configure the following options:
 * DeleteLogAfterDays: The build logs are deleted after this number of days (only when a new build has run)
 * LBSUrl: the url of your LightBuildServer
 
-=== define users ===
+=== define users and their projects ===
 You can create several users, which have the username in the top node, below Users.
 
 Each user has this attributes:
