@@ -13,7 +13,7 @@ For example, see https://github.com/tpokorra/lbs-mono/tree/master/monodevelop-ni
 
 To trigger the build by a cronjob, you can use a command line similar to this:
 ````
-55 2 * * * wget http://lbs.solidcharity.com/triggerbuildwithpwd/mono/monodevelop-nightly/fedora/20/amd64/myuser/mysecretpwd >> /dev/null 2>&1
+55 2 * * * wget http://lbs.solidcharity.com/triggerbuild/mono/monodevelop-nightly/master/fedora/20/amd64/myuser/mysecretpwd >> /dev/null 2>&1
 ````
 
 You will receive an email notification about the success or failure of the nightly build, to the email address specified in your Config-Files#lbs_config_file.
