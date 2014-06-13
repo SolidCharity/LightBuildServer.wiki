@@ -19,3 +19,5 @@ Install the code:
  sudo ./lbs.py
 
 See [[config files]] for details how you can configure your LightBuildServer!
+
+See [[Project and Package Layout]] how you can define how packages should be built!
