@@ -12,11 +12,18 @@ For an example, see https://github.com/tpokorra/lbs-test/tree/master/test
 
 setup.sh
 --------
-This has a setup.sh file. This file is useful if you need to prepare something before the rpm or deb file is built. Eg. you might need to build a tarball first, for a nightly build directly from Git.
+This has a setup.sh file. It is optional, ie you can build packages without having a setup.sh.
+
+This file is useful if you need to prepare something before the rpm or deb file is built. Eg. you might need to build a tarball first, for a nightly build directly from Git.
 
 You should echo "LBSERROR" in case something goes wrong, and you want the build to stop.
 
 You should echo "LBSScriptFinished" when your script is done, otherwise you might be waiting forever for the job to finish. This might be resolved in a cleaner way in the future.
+
+config.yml
+----------
+See [[Config-Files#package_config_file]].
+This file is optional too. It is useful to define where the source tarball comes from, if you are not building it in your setup.sh...
 
 rpm .spec file
 --------------
