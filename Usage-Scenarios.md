@@ -17,3 +17,11 @@ To trigger the build by a cronjob, you can use a command line similar to this:
 ````
 
 You will receive an email notification about the success or failure of the nightly build, to the email address specified in your Config-Files#lbs_config_file.
+
+Nightly test runs
+=================
+This has not been implemented yet!
+
+The idea is to install a software, configure it, and then run automated tests.
+
+An email is sent with the success or failure of the tests.
