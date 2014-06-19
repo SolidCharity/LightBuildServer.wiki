@@ -11,7 +11,7 @@ Also add the PPA for lxc to get a more recent version from https://launchpad.net
  add-apt-repository ppa:ubuntu-lxc/stable
 
 Then install:
- apt-get install lxc python3-lxc python3-setuptools sendmail git
+ apt-get install lxc python3-lxc python3-setuptools git
  easy_install3 bottle pyyaml email
 Install the code:
  wget -O lightbuildserver.tar.gz https://github.com/SolidCharity/LightBuildServer/archive/master.tar.gz
