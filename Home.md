@@ -5,7 +5,7 @@ LightBuildServer for building rpm and deb packages, using linux containers.
 
 LightBuildServer is developed as Open Source software under the LGPL v2.1 or later.
 
-This is still work in progress!
+This is still work in progress! (see below: still missing section)
 
 Goals
 -----
@@ -30,7 +30,15 @@ The generated packages are delivered from the server directly, via apt or yum re
 
 We are using LXC to build the packages. We are mounting network shares to reduce the amount of downloading required packages.
 
-We are focusing on Ubuntu as the hosting operating system. We currently support the building of packages for Ubuntu, Debian, CentOS and Fedora, and hopefully soon for OpenSUSE as well.
+We are focusing on Ubuntu as the hosting operating system. We currently support the building of packages for Ubuntu, Debian, CentOS (5 and 6) and Fedora (Fedora 19, 20 and Rawhide), and hopefully soon for OpenSUSE as well.
+
+Still missing
+-------------
+The following critical features are planned, but currently not implemented yet:
+* build on external containers. at the moment the build works only on the local machine (https://github.com/SolidCharity/LightBuildServer/issues/29)
+* resolve dependancies between packages. at the moment you can only trigger the build for each package individually (https://github.com/SolidCharity/LightBuildServer/issues/5)
+
+There are more non-critical features on the issues list: https://github.com/SolidCharity/LightBuildServer/issues?state=open
 
 More documentation
 ------------------
