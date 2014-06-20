@@ -37,6 +37,7 @@ Still missing
 The following critical features are planned, but currently not implemented yet:
 * build on external containers. at the moment the build works only on the local machine (https://github.com/SolidCharity/LightBuildServer/issues/29)
 * resolve dependancies between packages. at the moment you can only trigger the build for each package individually (https://github.com/SolidCharity/LightBuildServer/issues/5)
+* support building packages for ARM architecture (https://github.com/SolidCharity/LightBuildServer/issues/32)
 
 There are more non-critical features on the issues list: https://github.com/SolidCharity/LightBuildServer/issues?state=open
 
