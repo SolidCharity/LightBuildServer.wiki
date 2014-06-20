@@ -19,6 +19,10 @@ Install the code:
  cd LightBuildServer-master/web
  sudo ./lbs.py
 
+There is a problem with Fedora containers, that systemd cannot be upgraded inside the container. To resolve this, run this command (see also #23):
+ sed -i "s/lxc.cap.drop = setfcap/#lxc.cap.drop = setfcap/g" /usr/share/lxc/config/fedora.common.conf
+
+
 See [[config files]] for details how you can configure your LightBuildServer!
 
 See [[Project and Package Layout]] how you can define how packages should be built!
