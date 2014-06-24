@@ -9,6 +9,7 @@ This file lives in the root directory of your LightBuildServer installation. The
 You can configure the following options:
 * EmailFromAddress: notification emails about finished jobs are sent from this address.
 * DeleteLogAfterDays: The build logs are deleted after this number of days (only when a new build has run)
+* KeepMinimumLogs: the minimum number of logs that are kept, even if they are older than DeleteLogAfterDays
 * LBSUrl: the url of your LightBuildServer
 
 === define users and their projects ===
