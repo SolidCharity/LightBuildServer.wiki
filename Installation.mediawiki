@@ -10,6 +10,7 @@ Also add the PPA for lxc to get a more recent version from https://launchpad.net
  apt-get install python-software-properties
  add-apt-repository ppa:ubuntu-lxc/stable
  apt-get update
+ apt-get remove consolekit
 
 Then install:
  apt-get install lxc cgroup-lite python3-lxc python3-setuptools git
