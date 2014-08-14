@@ -31,7 +31,7 @@ Install the code:
  cd LightBuildServer-master/web
  sudo ./lbs.py
 
-== Getting started ===
+== Getting started ==
 See [[config files]] for details how you can configure your LightBuildServer!
 
 See [[Project and Package Layout]] how you can define how packages should be built!
