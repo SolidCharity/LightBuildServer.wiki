@@ -31,6 +31,16 @@ Install the code:
  cd LightBuildServer-master/web
  sudo ./lbs.py
 
+Create the ssh key for the containers:
+ mkdir -p /var/lib/lbs/ssh
+ # leave the passwort empty!
+ ssh-keygen -t rsa -f /var/lib/lbs/ssh/container_rsa
+
+Upload the public key to the container:
+ container="build02.lbs.solidcharity.com"
+ echo "put /var/lib/lbs/ssh/container_rsa.pub" | sftp root@$container
+ ssh root@$container -C "mkdir -p .ssh; chmod 700 .ssh; echo >> .ssh/authorized_keys; chmod 700 .ssh/authorized_keys; cat container_rsa.pub >> .ssh/authorized_keys; rm container_rsa.pub; passwd -d root"
+
 == Getting started ==
 See [[config files]] for details how you can configure your LightBuildServer!
 
