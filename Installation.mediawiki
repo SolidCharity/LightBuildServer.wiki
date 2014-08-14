@@ -4,16 +4,26 @@ In the end, we want to build LightBuildServer packages for Ubuntu, so that the s
 == current situation ==
 We only support Ubuntu 12.04 at the moment. More Linux distributions might follow if there is enough interest.
 
-Configure Precise backports: add to your /etc/apt/sources.list:
- deb http://de.archive.ubuntu.com/ubuntu precise-backports main universe multiverse
-Also add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/stable
- apt-get install python-software-properties
- add-apt-repository ppa:ubuntu-lxc/stable
- apt-get update
+=== install one or more containers ===
+Remove the consolekit because it only takes resources away and will not be needed on this machine:
  apt-get remove consolekit
 
+Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/stable
+ apt-get install python-software-properties
+ add-apt-repository ppa:ubuntu-lxc/stable
+
+Now add the repository for the lxc scripts that are needed for configuring the containers:
+ echo 'deb http://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/precise/ /' >> /etc/apt/sources.list
+
+Now install:
+ apt-get update
+ apt-get install lxc cgroup-lite python3-lxc lbslxcscripts
+=== install the control server ===
+Configure Precise backports: add to your /etc/apt/sources.list:
+ deb http://de.archive.ubuntu.com/ubuntu precise-backports main universe multiverse
+
 Then install:
- apt-get install lxc cgroup-lite python3-lxc python3-setuptools git
+ apt-get install python3-setuptools git
  easy_install3 bottle pyyaml email
 Install the code:
  wget -O lightbuildserver.tar.gz https://github.com/SolidCharity/LightBuildServer/archive/master.tar.gz
@@ -21,10 +31,7 @@ Install the code:
  cd LightBuildServer-master/web
  sudo ./lbs.py
 
-There is a problem with Fedora containers, that systemd cannot be upgraded inside the container. To resolve this, run this command (see also #23):
- sed -i "s/lxc.cap.drop = setfcap/#lxc.cap.drop = setfcap/g" /usr/share/lxc/config/fedora.common.conf
-
-
+== Getting started ===
 See [[config files]] for details how you can configure your LightBuildServer!
 
 See [[Project and Package Layout]] how you can define how packages should be built!
