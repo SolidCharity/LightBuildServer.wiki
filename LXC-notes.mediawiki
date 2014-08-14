@@ -2,3 +2,6 @@
 some very useful python functions for LXC, by Jonathan Carter
 * [http://jonathancarter.org/2012/09/29/llxc-my-little-python3-lxc-based-project/]
 * [https://github.com/highvoltage/llxc]
+
+My own scripts for creating containers are available here:
+* [https://github.com/tpokorra/lxc-scripts]
