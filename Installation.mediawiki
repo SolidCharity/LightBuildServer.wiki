@@ -2,7 +2,7 @@
 In the end, we want to build LightBuildServer packages for Ubuntu, so that the server can easily be installed: the server builds itself, so to speak :)
 
 == current situation ==
-We only support Ubuntu 12.04 and 14.04 at the moment. More Linux distributions might follow if there is enough interest.
+We only support Ubuntu 14.04 at the moment. More Linux distributions might follow if there is enough interest.
 
 === install one or more containers ===
 Remove the consolekit because it only takes resources away and will not be needed on this machine:
@@ -12,10 +12,10 @@ Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubu
  apt-get install python-software-properties
  # for Ubuntu 14.04 Trusty, you need software-properties-common
  apt-get install software-properties-common
- add-apt-repository ppa:ubuntu-lxc/stable
+ add-apt-repository ppa:ubuntu-lxc/lts
 
 Now add the repository for the lxc scripts that are needed for configuring the containers:
- echo 'deb http://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/precise/ /' >> /etc/apt/sources.list
+ echo 'deb http://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/trusty/ /' >> /etc/apt/sources.list
 
 Now install:
  apt-get update
