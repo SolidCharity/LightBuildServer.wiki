@@ -40,7 +40,7 @@ systemctl start uswgi
 systemctl enable nginx
 systemctl start nginx
 ```
-At the moment, the website will only run on http://localhost. Please insert the hostname in `/etc/nginx/conf.d/lightbuildserver.conf`
+At the moment, the website will only run on http://localhost. Please insert the hostname in ´/etc/nginx/conf.d/lightbuildserver.conf´ 
 
 Create the ssh key for the containers:
  mkdir -p /var/lib/lbs/ssh
