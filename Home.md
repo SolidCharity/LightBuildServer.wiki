@@ -2,6 +2,7 @@ LightBuildServer
 ================
 
 LightBuildServer for building rpm and deb packages, using linux containers.
+It can also be used for any other repetitive task, which can be started from a shell script.
 
 LightBuildServer is developed as Open Source software under the LGPL v2.1 or later.
 
@@ -13,7 +14,7 @@ Goals
 -----
 The goal is to have a light weight build server, that can be easily installed on any Linux operating system, and allows people to quickly build packages for all supported Linux distributions.
 
-This project will be kept simple, by using linux containers (lxc) for building on various Linux distributions, and using Github (or any other git repo server) for managing the package sources.
+This project will be kept simple, by using linux containers (lxc) or alternatively Docker for building on various Linux distributions, and using Github (or any other git repo server) for managing the package sources.
 
 The goal is to have a simpler version of the [OpenBuildService](http://openbuildservice.org/), which is quite complex to setup, and does not like uptodate debian package conventions, etc.
 
@@ -30,9 +31,10 @@ The server is configured via config files, where users and projects get defined,
 
 The generated packages are delivered from the server directly, via apt or yum repositories.
 
-We are using LXC to build the packages. We are mounting network shares to reduce the amount of downloading required packages.
+We are using LXC and/or Docker to build the packages. We are mounting network shares to reduce the amount of downloading required packages.
 
-We are focusing on Ubuntu as the hosting operating system. We currently support the building of packages for Ubuntu, Debian, CentOS (5 and 6) and Fedora (Fedora 19, 20 and Rawhide), and hopefully soon for OpenSUSE as well.
+We are focusing on Ubuntu as the hosting operating system. We also work on packages for Fedora. 
+We currently support the building of packages for Ubuntu, Debian, CentOS (5 and 6) and Fedora (Fedora 20, 21, 22 and Rawhide), and hopefully soon for OpenSUSE as well.
 
 Still missing
 -------------
