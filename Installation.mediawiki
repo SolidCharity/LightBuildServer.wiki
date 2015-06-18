@@ -30,7 +30,7 @@ systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 ```
-=== Fedora 21: install the control server ===
+=== Fedora: install the control server ===
 ```
 yum install yum-utils
 yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/21/lbs-tpokorra-lbs.repo
@@ -40,6 +40,7 @@ systemctl start uswgi
 systemctl enable nginx
 systemctl start nginx
 ```
+At the moment, the website will only run on http://localhost. Please insert the hostname in `/etc/nginx/conf.d/lightbuildserver.conf`
 
 Create the ssh key for the containers:
  mkdir -p /var/lib/lbs/ssh
