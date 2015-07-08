@@ -11,7 +11,7 @@ Fedora: install one or more containers
 ```
 yum install yum-utils
 yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/21/lbs-tpokorra-lbs.repo
-yum install lightbuildserver-lxc lightbuildserver-docker
+yum install lxc-scripts docker-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
