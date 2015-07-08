@@ -22,6 +22,7 @@ Fedora: install the control server
 yum install yum-utils
 yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/21/lbs-tpokorra-lbs.repo
 yum install lightbuildserver
+/usr/share/lightbuildserver/lightbuildserver-init.sh
 systemctl enable uwsgi
 systemctl start uwsgi
 systemctl enable nginx
