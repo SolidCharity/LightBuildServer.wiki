@@ -61,15 +61,13 @@ Remove the consolekit because it only takes resources away and will not be neede
 Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/stable
 
 ```
-apt-get install python-software-properties
-# for Ubuntu 14.04 Trusty, you need software-properties-common
-apt-get install software-properties-common
+apt-get install software-properties-common apt-transport-https
 add-apt-repository ppa:ubuntu-lxc/lts
 ```
 
 Now add the repository for the lxc scripts that are needed for configuring the containers:
 
-    echo 'deb http://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/trusty/ /' >> /etc/apt/sources.list
+    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/trusty/ /' >> /etc/apt/sources.list
 
 Now install:
 
