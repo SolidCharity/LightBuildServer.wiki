@@ -9,9 +9,9 @@ We only support Ubuntu 14.04 and Fedora 22 at the moment. More Linux distributio
 Fedora: install one or more containers
 =============
 ```
-yum install yum-utils
-yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
-yum install lxc-scripts docker-scripts
+dnf install 'dnf-command(config-manager)'
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
+dnf install lxc-scripts docker-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
