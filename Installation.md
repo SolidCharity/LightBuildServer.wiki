@@ -58,7 +58,7 @@ Remove the consolekit because it only takes resources away and will not be neede
  
     apt-get remove consolekit
 
-Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/stable
+Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/lts
 
 ```
 apt-get install software-properties-common apt-transport-https
