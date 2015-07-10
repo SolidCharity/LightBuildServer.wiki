@@ -72,7 +72,7 @@ Now add the repository for the lxc scripts that are needed for configuring the c
 Now install:
 
     apt-get update
-    apt-get install lxc cgroup-lite python3-lxc lbslxcscripts
+    apt-get install lxc cgroup-lite python3-lxc lxc-scripts
     ln - s /root/scripts /usr/share/lxc-scripts
     /usr/share/lxc-scripts/initLXC.sh
     /usr/share/lxc-scripts/initIPTables.sh
