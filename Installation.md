@@ -73,3 +73,6 @@ Now install:
 
     apt-get update
     apt-get install lxc cgroup-lite python3-lxc lbslxcscripts
+    ln - s /root/scripts /usr/share/lxc-scripts
+    /usr/share/lxc-scripts/initLXC.sh
+    /usr/share/lxc-scripts/initIPTables.sh
