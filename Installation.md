@@ -11,10 +11,13 @@ Fedora: install one or more containers
 ```
 dnf install 'dnf-command(config-manager)'
 dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
-dnf install lxc-scripts docker-scripts
+# for lxc container:
+dnf install lxc-scripts
+/usr/share/lxc-scripts/initLXC.sh
+# for docker container:
+dnf install docker-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
-/usr/share/lxc-scripts/initLXC.sh
 ```
 Fedora: install the control server 
 ========
