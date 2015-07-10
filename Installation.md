@@ -13,6 +13,8 @@ dnf install 'dnf-command(config-manager)'
 dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
 # for lxc container:
 dnf install lxc-scripts
+systemctl enable libvirtd
+systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 # for docker container:
 dnf install docker-scripts
