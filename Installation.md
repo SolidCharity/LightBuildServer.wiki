@@ -4,13 +4,13 @@ In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora
 
 current situation
 ======
-We only support Ubuntu 14.04 and Fedora 21 at the moment. More Linux distributions might follow if there is enough interest.
+We only support Ubuntu 14.04 and Fedora 22 at the moment. More Linux distributions might follow if there is enough interest.
 
 Fedora: install one or more containers
 =============
 ```
 yum install yum-utils
-yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/21/lbs-tpokorra-lbs.repo
+yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
 yum install lxc-scripts docker-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
@@ -20,7 +20,7 @@ Fedora: install the control server
 ========
 ```
 yum install yum-utils
-yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/21/lbs-tpokorra-lbs.repo
+yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
 yum install lightbuildserver
 /usr/share/lightbuildserver/lightbuildserver-init.sh
 systemctl enable uwsgi
