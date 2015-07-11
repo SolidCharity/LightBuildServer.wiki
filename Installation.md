@@ -2,47 +2,53 @@ Goal
 ====
 In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora, so that the server can easily be installed: the server builds itself, so to speak :)
 
-current situation
+Current situation
 ======
-We only support Ubuntu 14.04 and Fedora 22 at the moment. More Linux distributions might follow if there is enough interest.
+We only support CentOS7 and Ubuntu 14.04 for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
-Fedora: install one or more containers
+For the control server, we are working on an UWSGI based setup for Fedora 22. This does not work yet.
+At the moment, it only works to run the bottle server directly. lbs.solidcharity.com runs on Ubuntu 14.04.
+
+CentOS 7: install one or more containers
+=============
+```
+yum install yum-utils epel-release
+# causes http 416 error?
+#yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/centos/7/lbs-tpokorra-lbs.repo
+wget https://download.solidcharity.com/repos/tpokorra/lbs/centos/7/lbs-tpokorra-lbs.repo -O /etc/yum.repos.d/lbs-tpokorra-lbs.repo
+yum install lxc-scripts
+systemctl enable libvirtd
+systemctl start libvirtd
+/usr/share/lxc-scripts/initLXC.sh
+/usr/share/lxc-scripts/initIPTables.sh
+```
+
+Fedora 22: install one or more containers
 =============
 ```
 dnf install 'dnf-command(config-manager)'
 dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
-# for lxc container:
 dnf install lxc-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 /usr/share/lxc-scripts/initIPTables.sh
-# for docker container:
-dnf install docker-scripts
-systemctl enable libvirtd
-systemctl start libvirtd
 ```
-Fedora: install the control server 
+
+Fedora 22: install the control server 
 ========
 ```
 yum install yum-utils
 yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
 yum install lightbuildserver
-/usr/share/lightbuildserver/lightbuildserver-init.sh
+# when asked for a password, leave it empty! this key will be used to connect to the hosts for the build containers
+/usr/share/lightbuildserver/init.sh
 systemctl enable uwsgi
 systemctl start uwsgi
 systemctl enable nginx
 systemctl start nginx
 ```
 At the moment, the website will only run on http://localhost. Please insert the hostname in `/etc/nginx/conf.d/lightbuildserver.conf`  
-
-Create the ssh key for the containers:
-
-```
-mkdir -p /var/lib/lbs/ssh
-# leave the passwort empty!
-ssh-keygen -t rsa -f /var/lib/lbs/ssh/container_rsa
-```
 
 Upload the public key to the container:
 
@@ -60,10 +66,6 @@ See [[Project and Package Layout]] how you can define how packages should be bui
 
 Ubuntu: install one or more containers 
 =========
-Remove the consolekit because it only takes resources away and will not be needed on this machine:
- 
-    apt-get remove consolekit
-
 Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/lts
 
 ```
