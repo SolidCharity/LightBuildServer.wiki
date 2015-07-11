@@ -21,7 +21,6 @@ systemctl start libvirtd
 dnf install docker-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
-/usr/share/lxc-scripts/initIPTables.sh
 ```
 Fedora: install the control server 
 ========
