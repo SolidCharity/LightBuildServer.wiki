@@ -16,10 +16,12 @@ dnf install lxc-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
+/usr/share/lxc-scripts/initIPTables.sh
 # for docker container:
 dnf install docker-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
+/usr/share/lxc-scripts/initIPTables.sh
 ```
 Fedora: install the control server 
 ========
