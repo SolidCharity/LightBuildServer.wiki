@@ -4,12 +4,12 @@ In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora
 
 Current situation
 ======
-We only support CentOS7 and Ubuntu 14.04 for the build containers at the moment. More Linux distributions might follow if there is enough interest.
+We only support CentOS7 and Ubuntu 14.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
 For the control server, we are working on an UWSGI based setup for Fedora 22. This does not work yet.
 At the moment, it only works to run the bottle server directly. lbs.solidcharity.com runs on Ubuntu 14.04.
 
-CentOS 7: install one or more containers
+CentOS 7 as host of the build containers
 =============
 ```
 yum install yum-utils epel-release
@@ -23,7 +23,27 @@ systemctl start libvirtd
 /usr/share/lxc-scripts/initIPTables.sh
 ```
 
-Fedora 22: install one or more containers
+Ubuntu 14.04 as host of the build containers
+=========
+Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/lts
+
+```
+apt-get install software-properties-common apt-transport-https
+add-apt-repository ppa:ubuntu-lxc/lts
+```
+
+Now add the repository for the lxc scripts that are needed for configuring the containers:
+
+    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/trusty/ /' >> /etc/apt/sources.list
+
+Now install:
+
+    apt-get update
+    apt-get install lxc cgroup-lite python3-lxc lxc-scripts
+    /usr/share/lxc-scripts/initLXC.sh
+    /usr/share/lxc-scripts/initIPTables.sh
+
+Fedora 22 as host of the build containers
 =============
 ```
 dnf install 'dnf-command(config-manager)'
@@ -63,23 +83,3 @@ Getting started
 See [[config files]] for details how you can configure your LightBuildServer!
 
 See [[Project and Package Layout]] how you can define how packages should be built!
-
-Ubuntu: install one or more containers 
-=========
-Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/lts
-
-```
-apt-get install software-properties-common apt-transport-https
-add-apt-repository ppa:ubuntu-lxc/lts
-```
-
-Now add the repository for the lxc scripts that are needed for configuring the containers:
-
-    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/trusty/ /' >> /etc/apt/sources.list
-
-Now install:
-
-    apt-get update
-    apt-get install lxc cgroup-lite python3-lxc lxc-scripts
-    /usr/share/lxc-scripts/initLXC.sh
-    /usr/share/lxc-scripts/initIPTables.sh
