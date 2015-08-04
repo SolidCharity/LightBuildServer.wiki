@@ -13,14 +13,13 @@ CentOS 7 as host of the build containers
 =============
 ```
 yum install yum-utils epel-release
-# causes http 416 error?
-#yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/centos/7/lbs-tpokorra-lbs.repo
-wget https://download.solidcharity.com/repos/tpokorra/lbs/centos/7/lbs-tpokorra-lbs.repo -O /etc/yum.repos.d/lbs-tpokorra-lbs.repo
+yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/centos/7/lbs-tpokorra-lbs.repo
 yum install lxc-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 /usr/share/lxc-scripts/initIPTables.sh
+/usr/share/lxc-scripts/tunnelport.sh 5 22
 ```
 
 Ubuntu 14.04 as host of the build containers
