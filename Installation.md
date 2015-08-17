@@ -57,9 +57,9 @@ systemctl start libvirtd
 Fedora 22: install the control server 
 ========
 ```
-yum install yum-utils
-yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
-yum install lightbuildserver
+dnf install 'dnf-command(config-manager)'
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
+dnf install lightbuildserver
 # when asked for a password, leave it empty! this key will be used to connect to the hosts for the build containers
 /usr/share/lightbuildserver/init.sh
 systemctl enable uwsgi
