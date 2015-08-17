@@ -73,7 +73,7 @@ Upload the public key to the container:
 
 ```
 container="build02.lbs.solidcharity.com"
-echo "put /var/lib/lbs/ssh/container_rsa.pub" | sftp root@$container
+echo "put /etc/lightbuildserver/container/container_rsa.pub" | sftp root@$container
 ssh root@$container -C "mkdir -p .ssh; chmod 700 .ssh; echo >> .ssh/authorized_keys; chmod 700 ssh/authorized_keys; cat container_rsa.pub >> .ssh/authorized_keys; rm container_rsa.pub; passwd -d root"
 ```
 
