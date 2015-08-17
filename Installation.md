@@ -6,8 +6,7 @@ Current situation
 ======
 We only support CentOS7 and Ubuntu 14.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
-For the control server, we are working on an UWSGI based setup for Fedora 22. This does not work yet.
-At the moment, it only works to run the bottle server directly. lbs.solidcharity.com runs on Ubuntu 14.04.
+For the control server, there is now an UWSGI based setup for Fedora 22. If there are volunteers, feel free to contribute packages for other distributions as well!
 
 CentOS 7 as host of the build containers
 =============
@@ -53,6 +52,8 @@ systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 /usr/share/lxc-scripts/initIPTables.sh
 ```
+
+Please note: currently it does not work for CentOS 7 containers: https://github.com/tpokorra/lxc-scripts/issues/15
 
 Fedora 22: install the control server 
 ========
