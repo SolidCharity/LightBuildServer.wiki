@@ -63,10 +63,6 @@ dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/l
 dnf install lightbuildserver
 # when asked for a password, leave it empty! this key will be used to connect to the hosts for the build containers
 /usr/share/lightbuildserver/init.sh
-systemctl enable uwsgi
-systemctl start uwsgi
-systemctl enable nginx
-systemctl start nginx
 ```
 At the moment, the website will only run on http://localhost. Please insert the hostname in `/etc/nginx/conf.d/lightbuildserver.conf`  
 
