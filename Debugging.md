@@ -15,6 +15,8 @@ cd mygitdirectory/web
 ./lbs.py
 # now I can see the requests coming in, stack traces, print() output etc
 # after the test:
+cd ..
 systemctl start nginx
 systemctl start uwsgi
+./makeinstall.sh
 ```
