@@ -1,0 +1,20 @@
+My lbs.solidcharity.com server is the development server at the same time. That way I can test the new code immediately.
+
+It runs an installation installed from RPM.
+
+I use the `makeinstall.sh` script to copy the code from my git directory to the live installation, and restart uwsgi.
+
+I can see most errors in `/var/log/uwsgi.log`.
+
+Sometimes it is easier to run lbs.py directly, to see errors on the command line. This is what I do:
+
+```
+systemctl stop nginx
+systemctl stop uwsgi
+cd mygitdirectory/web
+./lbs.py
+# now I can see the requests coming in, stack traces, print() output etc
+# after the test:
+systemctl start nginx
+systemctl start uwsgi
+```
