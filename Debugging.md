@@ -15,6 +15,11 @@ cd mygitdirectory/web
 ./lbs.py
 # now I can see the requests coming in, stack traces, print() output etc
 # after the test:
+chown -R uwsgi:uwsgi /var/lib/lightbuildserver/src
+chown -R uwsgi:uwsgi /var/lib/lightbuildserver/tarballs
+chown -R uwsgi:uwsgi /var/lib/lightbuildserver/repos
+chown -R uwsgi:uwsgi /var/lib/lightbuildserver/logs
+chown -R uwsgi:uwsgi /var/lib/lightbuildserver/db
 cd ..
 systemctl start nginx
 systemctl start uwsgi
