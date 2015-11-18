@@ -33,6 +33,8 @@ For each distribution, you can specify which repositories are to be included bef
 
 Please note there is a slightly different syntax for yum based and apt-get based Linux distributions.
 == package config file ==
-see for example: [https://github.com/tpokorra/lbs-mono/blob/master/monodevelop-opt/config.yml monodevelop config.yml]
+see for example: [https://github.com/tpokorra/lbs-mono/blob/master/monodevelop-opt/config.yml monodevelop config.yml] or [https://github.com/tpokorra/lbs-openpetra/blob/master/openpetranow-demo/config.yml OpenPetra Demo config.yml]
 
 Here you specify which file or files should be downloaded before the built is being started.
+
+You can either have several urls separated by comma, or you can give each download a name which is used to for the filename where the download is stored. This is useful eg. for Sourceforge, where it is difficult to calculate the filename from the download url.
