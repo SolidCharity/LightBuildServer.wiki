@@ -18,7 +18,11 @@ systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 /usr/share/lxc-scripts/initIPTables.sh
+# only if you are using lxc
 /usr/share/lxc-scripts/tunnelport.sh 5 22
+# for switching from lxc to docker, do this: 
+  iptables -t nat -D PREROUTING -d <hostip>/32 -i p10p1 -p tcp -m tcp --dport 2005 -j DNAT --to-destination 10.0.3.5:22
+  iptables -t nat -A PREROUTING -d <hostip>/32 -i p10p1 -p tcp -m tcp --dport 2005 -j DNAT --to-destination 127.0.0.1:2005
 ```
 
 Ubuntu 14.04 as host of the build containers
