@@ -33,7 +33,7 @@ To check the the database:
 sqlite3 /var/lib/lightbuildserver/db/lightbuildserver.db
    select id, name, status, buildjob, queue, username, projectname, packagename from machine;
    select id, status, username, projectname, packagename, branchname, distro, release, arch, dependsOnOtherProjects, buildmachine, started, finished, buildsuccess, buildnumber from build limit 20;
-    select id, status, buildmachine, started, finished, buildsuccess, buildnumber from build where status <> 'FINISHED' and status <> 'CANCELLED' limit 20;
+   select id, status, buildmachine, started, finished, buildsuccess, buildnumber from build where status <> 'FINISHED' and status <> 'CANCELLED' limit 20;
 ```
 
 see the database structure: https://github.com/SolidCharity/LightBuildServer/blob/master/lib/LightBuildServer.py#L49
