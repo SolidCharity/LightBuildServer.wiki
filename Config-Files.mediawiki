@@ -27,7 +27,7 @@ For the user, you can configure projects. They will automatically be resolved us
 === define build machines ===
 You also define containers that are used as build machines. You have to specify a name for the container, and an IP address. See the example for a reasonable notation for the name and the IP address range.
 == project config file ==
-see for example: [https://github.com/tpokorra/lbs-mono/blob/master/config.yml lbs-mono config.yml]
+see for example: [https://github.com/tpokorra/lbs-mono/blob/master/config.yml lbs-mono config.yml] and [https://github.com/TBits/lbs-kolab-nightly/blob/master/config.yml a more elaborate config.yml]
 
 For each distribution, you can specify which repositories are to be included before the packages are being built. For example you can include EPEL for Fedora/CentOS, or any other repository you like.
 
