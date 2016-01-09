@@ -14,6 +14,7 @@ systemctl stop uwsgi
 cd mygitdirectory/web
 ./lbs.py
 # now I can see the requests coming in, stack traces, print() output etc
+# attention: for builds to start, visit the machines page in the webbrowser
 # after the test:
 chown -R uwsgi:uwsgi /var/lib/lightbuildserver/src
 chown -R uwsgi:uwsgi /var/lib/lightbuildserver/tarballs
