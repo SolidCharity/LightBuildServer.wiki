@@ -58,14 +58,17 @@ systemctl start libvirtd
 
 Please note: currently it does not work for CentOS 7 containers: https://github.com/tpokorra/lxc-scripts/issues/15
 
-Fedora 22: install the control server 
+Fedora 23: install the control server 
 ========
 ```
 dnf install 'dnf-command(config-manager)'
-dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/23/lbs-tpokorra-lbs.repo
 dnf install lightbuildserver
 # when asked for a password, leave it empty! this key will be used to connect to the hosts for the build containers
 /usr/share/lightbuildserver/init.sh
+mysql
+    CREATE DATABASE lbs  DEFAULT CHARACTER SET utf8 DEFAULT COLLATE utf8_general_ci;
+    GRANT ALL ON lbs.* TO lbs@localhost IDENTIFIED BY 'TODOsecret';
 ```
 At the moment, the website will only run on http://localhost. Please insert the hostname in `/etc/nginx/conf.d/lightbuildserver.conf`  
 
