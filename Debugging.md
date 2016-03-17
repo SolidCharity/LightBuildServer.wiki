@@ -38,3 +38,5 @@ sqlite3 /var/lib/lightbuildserver/db/lightbuildserver.db
 ```
 
 see the database structure: https://github.com/SolidCharity/LightBuildServer/blob/master/lib/LightBuildServer.py#L49
+
+To initiate the build, you need to visit the page /machines, which will trigger builds from the job queue.
