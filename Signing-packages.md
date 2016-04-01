@@ -23,3 +23,5 @@ Signing Debian packages
 ------------
 
 similar to RPM packages, see above. there is nothing similar to rpmmacros, so you just need the file <code>/etc/lightbuildserver/container/<username>/<projectname>/privateLBSkey</code>
+
+For the implementation details, see https://github.com/SolidCharity/LightBuildServer/blob/master/lib/BuildHelperDebian.py#L205
