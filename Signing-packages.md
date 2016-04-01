@@ -1,3 +1,25 @@
+Signing with Public/Private Key GPG
+-----------------------------------
+
+You need to create a pair of public and private keys with GnuPG.
+
+    # generate the keys
+    gpg --gen-key
+    # export the public key
+    gpg --armor --output publicLBS.gpg --export "Timotheus Pokorra (LBS auto signing) <release@solidcharity.com>"
+    # export the private key
+    gpg --armor --output privateLBSkey --export-secret-keys "Timotheus Pokorra (LBS auto signing) <release@solidcharity.com>"
+    # list the keys so that you know the key id (in my situation the key is is 4E1220C3)
+    gpg --list-keys
+    # publish the public key to a central key server
+    gpg --keyserver pgp.mit.edu --send-key 4E1220C3
+
+In your project in the <code>/etc/lightbuildserver/config.yml</code>, you should insert a line similar to this:
+
+    PublicKey: http://keyserver.ubuntu.com/pks/lookup?op=get&fingerprint=on&search=0x4796B710919684AC
+
+This will add instructions to your package so that the users will know where to download your public key.
+
 Signing RPMs
 ------------
 
