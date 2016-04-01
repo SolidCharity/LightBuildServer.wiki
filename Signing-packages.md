@@ -51,7 +51,7 @@ You also need a file `/etc/lightbuildserver/container/<username>/<projectname>/d
 ```
 Origin: Packages Useful for LBS
 Label: Packages Useful for LBS
-Codename: trusty
+Codename: 14.04
 Architectures: amd64
 Components: main
 Description: Apt repository for LBS packages
