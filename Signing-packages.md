@@ -23,9 +23,9 @@ This will add instructions to your package so that the users will know where to 
 Signing RPMs
 ------------
 
-Create a file <code>/etc/lightbuildserver/container/<username>/<projectname>/privateLBSkey</code>. It should be owned by user <code>uwsgi</code>. It is a private key generated with gnupg. The public key should be published on the wellknown key servers.
+Create a file `/etc/lightbuildserver/container/<username>/<projectname>/privateLBSkey`. It should be owned by user <code>uwsgi</code>. It is a private key generated with gnupg. The public key should be published on the wellknown key servers.
 
-You also need a file <code>/etc/lightbuildserver/container/<username>/<projectname>/rpmmacros</code>, also owned by user <code>uwsgi</code>
+You also need a file `/etc/lightbuildserver/container/<username>/<projectname>/rpmmacros`, also owned by user <code>uwsgi</code>
 
 ```
 %_signature gpg
@@ -44,6 +44,18 @@ For the implementation details, see https://github.com/SolidCharity/LightBuildSe
 Signing Debian packages
 ------------
 
-similar to RPM packages, see above. there is nothing similar to rpmmacros, so you just need the file <code>/etc/lightbuildserver/container/<username>/<projectname>/privateLBSkey</code>
+Create a file `/etc/lightbuildserver/container/<username>/<projectname>/privateLBSkey`. It should be owned by user <code>uwsgi</code>. It is a private key generated with gnupg. The public key should be published on the wellknown key servers.
+
+You also need a file `/etc/lightbuildserver/container/<username>/<projectname>/distributions`, also owned by user <code>uwsgi</code>
+
+```
+Origin: Packages Useful for LBS
+Label: Packages Useful for LBS
+Codename: trusty
+Architectures: amd64
+Components: main
+Description: Apt repository for LBS packages
+SignWith: 919684AC
+```
 
 For the implementation details, see https://github.com/SolidCharity/LightBuildServer/blob/master/lib/BuildHelperDebian.py#L205
