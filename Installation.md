@@ -4,9 +4,9 @@ In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora
 
 Current situation
 ======
-We only support CentOS7 and Ubuntu 14.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
+We only support CentOS7, Fedora 24 and Ubuntu 16.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
-For the control server, there is now an UWSGI based setup for Fedora 22. If there are volunteers, feel free to contribute packages for other distributions as well!
+For the control server, there is now an UWSGI based setup for Fedora 24. If there are volunteers, feel free to contribute packages for other distributions as well!
 
 CentOS 7 as host of the build containers
 =============
@@ -21,21 +21,14 @@ systemctl start libvirtd
 # only if you are using lxc
 /usr/share/lxc-scripts/tunnelport.sh 5 22
 # for switching from lxc to docker, do this: 
-  /usr/share/lxc-scripts/tunnelport.sh 5 -22
+/usr/share/lxc-scripts/tunnelport.sh 5 -22
 ```
 
-Ubuntu 14.04 as host of the build containers
+Ubuntu 16.04 as host of the build containers
 =========
-Add the PPA for lxc to get a more recent version from https://launchpad.net/~ubuntu-lxc/+archive/lts
+Add the repository for the lxc scripts that are needed for configuring the containers:
 
-```
-apt-get install software-properties-common apt-transport-https
-add-apt-repository ppa:ubuntu-lxc/lts
-```
-
-Now add the repository for the lxc scripts that are needed for configuring the containers:
-
-    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/trusty/ /' >> /etc/apt/sources.list
+    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/xenial/ /' >> /etc/apt/sources.list
 
 Now install:
 
@@ -44,11 +37,11 @@ Now install:
     /usr/share/lxc-scripts/initLXC.sh
     /usr/share/lxc-scripts/initIPTables.sh
 
-Fedora 22 as host of the build containers
+Fedora 24 as host of the build containers
 =============
 ```
 dnf install 'dnf-command(config-manager)'
-dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/22/lbs-tpokorra-lbs.repo
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/24/lbs-tpokorra-lbs.repo
 dnf install lxc-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
@@ -58,11 +51,11 @@ systemctl start libvirtd
 
 Please note: currently it does not work for CentOS 7 containers: https://github.com/tpokorra/lxc-scripts/issues/15
 
-Fedora 23: install the control server 
+Fedora 24: install the control server 
 ========
 ```
 dnf install 'dnf-command(config-manager)'
-dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/23/lbs-tpokorra-lbs.repo
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/24/lbs-tpokorra-lbs.repo
 dnf install lightbuildserver
 # when asked for a password, leave it empty! this key will be used to connect to the hosts for the build containers
 /usr/share/lightbuildserver/init.sh
