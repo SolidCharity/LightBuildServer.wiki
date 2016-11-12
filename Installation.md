@@ -36,6 +36,10 @@ Now install:
     apt-get install lxc cgroup-lite python3-lxc lxc-scripts
     /usr/share/lxc-scripts/initLXC.sh
     /usr/share/lxc-scripts/initIPTables.sh
+    # only if you are using lxc
+    /usr/share/lxc-scripts/tunnelport.sh 5 22
+    # for switching from lxc to docker, do this: 
+    /usr/share/lxc-scripts/tunnelport.sh 5 -22
 
 Fedora 24 as host of the build containers
 =============
@@ -47,6 +51,10 @@ systemctl enable libvirtd
 systemctl start libvirtd
 /usr/share/lxc-scripts/initLXC.sh
 /usr/share/lxc-scripts/initIPTables.sh
+# only if you are using lxc
+/usr/share/lxc-scripts/tunnelport.sh 5 22
+# for switching from lxc to docker, do this: 
+/usr/share/lxc-scripts/tunnelport.sh 5 -22
 ```
 
 Please note: currently it does not work for CentOS 7 containers: https://github.com/tpokorra/lxc-scripts/issues/15
