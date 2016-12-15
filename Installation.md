@@ -15,7 +15,7 @@ We have an install [script](https://github.com/SolidCharity/LightBuildServer/blo
 
 You can create a free server for 2 hours at [dply.co](https://dply.co) by hitting this button:
 
-<a href="https://dply.co/b/I6OB2SJV"><img src="https://dply.co/b.svg"/></a>
+<a href="https://dply.co/b/cf9RqKxI"><img src="https://dply.co/b.svg"/></a>
 
 
 CentOS 7 as host of the build containers
