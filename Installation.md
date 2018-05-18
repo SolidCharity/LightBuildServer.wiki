@@ -34,11 +34,12 @@ systemctl start libvirtd
 /usr/share/lxc-scripts/tunnelport.sh 5 -22
 ```
 
-Ubuntu 16.04 as host of the build containers
+Ubuntu 18.04 as host of the build containers
 =========
 Add the repository for the lxc scripts that are needed for configuring the containers:
 
-    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/xenial/ /' >> /etc/apt/sources.list
+    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/bionic/ bionic main' >> /etc/apt/sources.list
+    apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 0x4796B710919684AC
 
 Now install:
 
