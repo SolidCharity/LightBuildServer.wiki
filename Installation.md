@@ -4,7 +4,7 @@ In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora
 
 Current situation
 ======
-We only support CentOS7, Fedora 25 and Ubuntu 16.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
+We only support CentOS7, Fedora 25 and Ubuntu 18.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
 For the control server, there is now an UWSGI based setup for Fedora 25. If there are volunteers, feel free to contribute packages for other distributions as well!
 
