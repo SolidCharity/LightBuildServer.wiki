@@ -4,14 +4,14 @@ In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora
 
 Current situation
 ======
-We only support CentOS7, Fedora 25 and Ubuntu 18.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
+We only support CentOS7, Fedora 27 and Ubuntu 18.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
-For the control server, there is now an UWSGI based setup for Fedora 25. If there are volunteers, feel free to contribute packages for other distributions as well!
+For the control server, there is now an UWSGI based setup for Fedora 27. If there are volunteers, feel free to contribute packages for other distributions as well!
 
 Quick Install script (dply)
 ======
 
-We have an install [script](https://github.com/SolidCharity/LightBuildServer/blob/master/dply/dply.sh) that runs on Fedora 25, and sets up a demo server very easily!
+We have an install [script](https://github.com/SolidCharity/LightBuildServer/blob/master/dply/dply.sh) that runs on Fedora 27, and sets up a demo server very easily!
 
 You can create a free server for 2 hours at [dply.co](https://dply.co) by hitting this button:
 
@@ -52,11 +52,11 @@ Now install:
     # for switching from lxc to docker, do this: 
     /usr/share/lxc-scripts/tunnelport.sh 5 -22
 
-Fedora 25 as host of the build containers
+Fedora 27 as host of the build containers
 =============
 ```
 dnf install 'dnf-command(config-manager)'
-dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/25/lbs-tpokorra-lbs.repo
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/27/lbs-tpokorra-lbs.repo
 dnf install lxc-scripts
 systemctl enable libvirtd
 systemctl start libvirtd
@@ -68,11 +68,11 @@ systemctl start libvirtd
 /usr/share/lxc-scripts/tunnelport.sh 5 -22
 ```
 
-Fedora 25: install the control server 
+Fedora 27: install the control server 
 ========
 ```
 dnf install 'dnf-command(config-manager)'
-dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/25/lbs-tpokorra-lbs.repo
+dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/27/lbs-tpokorra-lbs.repo
 dnf install lightbuildserver
 # when asked for a password, leave it empty! this key will be used to connect to the hosts for the build containers
 /usr/share/lightbuildserver/init.sh
