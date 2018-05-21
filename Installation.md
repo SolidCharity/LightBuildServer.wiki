@@ -11,11 +11,11 @@ For the control server, there is now an UWSGI based setup for Fedora 27. If ther
 Quick Install script (dply)
 ======
 
-We have an install [script](https://github.com/SolidCharity/LightBuildServer/blob/master/dply/dply.sh) that runs on Fedora 27, and sets up a demo server very easily!
+We have an install [script](https://github.com/SolidCharity/LightBuildServer/blob/master/dply/dply.sh) that runs on CentOS 7, and sets up a demo server very easily!
 
 You can create a free server for 2 hours at [dply.co](https://dply.co) by hitting this button:
 
-<a href="https://dply.co/b/AP9y8lV1"><img src="https://dply.co/b.svg"/></a>
+<a href="https://dply.co/b/96D4MO2s"><img src="https://dply.co/b.svg"/></a>
 
 
 CentOS 7 as host of the build containers
