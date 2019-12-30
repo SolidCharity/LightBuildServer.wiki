@@ -10,20 +10,20 @@ Sometimes it is easier to run lbs.py directly, to see errors on the command line
 
 ```
 systemctl stop nginx
-systemctl stop uwsgi
+systemctl stop lbs
 cd mygitdirectory/web
 ./lbs.py
 # now I can see the requests coming in, stack traces, print() output etc
 # attention: for builds to start, visit the machines page in the webbrowser
 # after the test:
-chown -R uwsgi:uwsgi /var/lib/lightbuildserver/src
-chown -R uwsgi:uwsgi /var/lib/lightbuildserver/tarballs
-chown -R uwsgi:uwsgi /var/lib/lightbuildserver/repos
-chown -R uwsgi:uwsgi /var/lib/lightbuildserver/logs
-chown -R uwsgi:uwsgi /var/lib/lightbuildserver/db
+chown -R lbs:lbs /var/lib/lightbuildserver/src
+chown -R lbs:lbs /var/lib/lightbuildserver/tarballs
+chown -R lbs:lbs /var/lib/lightbuildserver/repos
+chown -R lbs:lbs /var/lib/lightbuildserver/logs
+chown -R lbs:lbs /var/lib/lightbuildserver/db
 cd ..
 systemctl start nginx
-systemctl start uwsgi
+systemctl start lbs
 ./makeinstall.sh
 ```
 
