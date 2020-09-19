@@ -4,7 +4,7 @@ It runs an installation installed from RPM.
 
 I use the `makeinstall.sh` script to copy the code from my git directory to the live installation, and restart uwsgi.
 
-I can see most errors in `/var/log/uwsgi.log`.
+I can see most errors in `journalctl -f`.
 
 Sometimes it is easier to run lbs.py directly, to see errors on the command line. This is what I do:
 
