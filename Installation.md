@@ -4,69 +4,27 @@ In the end, we want to build LightBuildServer packages for Ubuntu and for Fedora
 
 Current situation
 ======
-We only support CentOS7, Fedora 27 and Ubuntu 18.04 as hosts for the build containers at the moment. More Linux distributions might follow if there is enough interest.
+We only support Ubuntu 20.04 as host for the build containers at the moment. More Linux distributions might follow if there is enough interest.
 
 For the control server, there is now an UWSGI based setup for Fedora 27. If there are volunteers, feel free to contribute packages for other distributions as well!
 
-Quick Install script (dply)
-======
-
-We have an install [script](https://github.com/SolidCharity/LightBuildServer/blob/master/dply/dply.sh) that runs on CentOS 7, and sets up a demo server very easily!
-
-You can create a free server for 2 hours at [dply.co](https://dply.co) by hitting this button:
-
-<a href="https://dply.co/b/96D4MO2s"><img src="https://dply.co/b.svg"/></a>
-
-
-CentOS 7 as host of the build containers
-=============
-```
-yum install yum-utils epel-release
-yum-config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/centos/7/lbs-tpokorra-lbs.repo
-yum install lxc-scripts
-systemctl enable libvirtd
-systemctl start libvirtd
-/usr/share/lxc-scripts/initLXC.sh
-/usr/share/lxc-scripts/initIPTables.sh
-# only if you are using lxc
-/usr/share/lxc-scripts/tunnelport.sh 5 22
-# for switching from lxc to docker, do this: 
-/usr/share/lxc-scripts/tunnelport.sh 5 -22
-```
-
-Ubuntu 18.04 as host of the build containers
+Ubuntu 20.04 as host of the build containers
 =========
-Add the repository for the lxc scripts that are needed for configuring the containers:
+Add the repository for the lxd scripts that are needed for configuring the containers:
 
-    echo 'deb https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/bionic/ bionic main' >> /etc/apt/sources.list
+    echo 'deb [arch=amd64] https://lbs.solidcharity.com/repos/tpokorra/lbs/ubuntu/focal focal main' >> /etc/apt/sources.list
     apt-key adv --keyserver keyserver.ubuntu.com --recv-keys 0x4796B710919684AC
 
 Now install:
 
     apt-get update
-    apt-get install lxc cgroup-lite python3-lxc lxc-scripts
-    /usr/share/lxc-scripts/initLXC.sh
+    # choose lxd 4
+    apt-get install lxd lxd-client lxc-utils cgroup-lite python3-lxc bsdmainutils cron patch debootstrap lxd-scripts
+    cd ~; ln -s /usr/share/lxd-scripts scripts
+    /usr/share/lxc-scripts/initLXD.sh
     /usr/share/lxc-scripts/initIPTables.sh
-    # only if you are using lxc
+    # to redirect traffic for ssh, from external port 2205 to local container with id 005
     /usr/share/lxc-scripts/tunnelport.sh 5 22
-    # for switching from lxc to docker, do this: 
-    /usr/share/lxc-scripts/tunnelport.sh 5 -22
-
-Fedora 27 as host of the build containers
-=============
-```
-dnf install 'dnf-command(config-manager)'
-dnf config-manager --add-repo https://download.solidcharity.com/repos/tpokorra/lbs/fedora/27/lbs-tpokorra-lbs.repo
-dnf install lxc-scripts
-systemctl enable libvirtd
-systemctl start libvirtd
-/usr/share/lxc-scripts/initLXC.sh
-/usr/share/lxc-scripts/initIPTables.sh
-# only if you are using lxc
-/usr/share/lxc-scripts/tunnelport.sh 5 22
-# for switching from lxc to docker, do this: 
-/usr/share/lxc-scripts/tunnelport.sh 5 -22
-```
 
 Fedora 27: install the control server 
 ========
