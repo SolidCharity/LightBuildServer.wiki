@@ -21,10 +21,10 @@ Now install:
     # choose lxd 4
     apt-get install lxd lxd-client lxc-utils cgroup-lite python3-lxc bsdmainutils cron patch debootstrap lxd-scripts
     cd ~; ln -s /usr/share/lxd-scripts scripts
-    /usr/share/lxc-scripts/initLXD.sh
-    /usr/share/lxc-scripts/initIPTables.sh
+    /usr/share/lxd-scripts/initLXD.sh
+    /usr/share/lxd-scripts/initIPTables.sh
     # to redirect traffic for ssh, from external port 2205 to local container with id 005
-    /usr/share/lxc-scripts/tunnelport.sh 5 22
+    /usr/share/lxd-scripts/tunnelport.sh 5 22
 
 Fedora 27: install the control server 
 ========
