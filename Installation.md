@@ -23,7 +23,7 @@ Now install:
     cd ~; ln -s /usr/share/lxd-scripts scripts
     /usr/share/lxd-scripts/initLXD.sh
     /usr/share/lxd-scripts/initIPTables.sh
-    # to redirect traffic for ssh, from external port 2205 to local container with id 005
+    # to redirect traffic for ssh, from external port 2005 to local container with id 005
     /usr/share/lxd-scripts/tunnelport.sh 5 22
 
 Fedora 27: install the control server 
